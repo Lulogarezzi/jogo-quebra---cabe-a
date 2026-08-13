@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
- <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260805-23-5ef3adf","C":{"Abril Fatface":"YACgEZbkUVE,0","Alfa Slab One":"YACgEYS9sJU,0","Anton":"YACgEcYqQ-A,0","Archivo":"YAHO2-t-jNE,0","Arial":"YAGyDvJ_4Ts,0","Bebas Neue":"YACgESME5ew,0","Bricolage Grotesque":"YAFyMcdwzpc,0","Canva Sans":"YAFLd8sKbwc,2","Caveat":"YALBs2ploWQ,0","Comic Sans MS":"YAHO2VMiyZo,0","Cormorant Garamond":"YAFdJhX-538,0","Courier New":"YAGzXiGs0_8,0","DM Sans":"YAD1aU3sLnI,0","DM Serif Display":"YAD1aYG82rc,0","Forum":"YACgEcnnqB4,0","Fraunces":"YAEul-FRQw4,0","Georgia":"YAGzXkO0pEM,0","Helvetica Neue":"YAFcf6CtJfI,0","Impact":"YAFcfnjI7Vk,0","Inter":"YAFdJvSyp_k,3","Iowan Old Style":"YAGNIFa8j9o,0","Jacques Francois":"YAHO2a5g66Q,0","JetBrains Mono":"YAFdJksXcAk,0","Libre Baskerville":"YACgEUFdPdA,0","Manrope":"YAHO2b2feC4,0","Merriweather":"YACgEXvHxxs,0","Montserrat":"YADLjI9qxTA,0","Nunito":"YACgEX8C5Gg,0","Oleo Script":"YACgEQQ14jI,0","Phantom Sans":"YAHO2E8Pb88,0","Playfair Display":"YACgEYmuCJE,0","Poppins":"YAFdJjbTu24,1","Press Start 2P":"YAFyGr-8pmQ,0","Quicksand":"YADWjpfPmdk,0","Raleway":"YACgEVg3xZg,0","Segoe UI":"YAHNdRD1Klw,0","Source Sans 3":"YAG4lO1Mj10,0","Spectral":"YAHO2rVUHIM,0","Times New Roman":"YAGzXW3gftg,0","Times":"YAGzXW3gftg,0","Ubuntu":"YACgERDU--Q,0","Work Sans":"YAGXhLOKv44,0","Yellowtail":"YACgEYG4kG4,0","ui-monospace":"YADlN8CFZ8Q,0","ui-sans-serif":"YACkoN-xg4g,0"}}');</script><script src="/_sdk/7949ff62d67710d5.telemetry_sdk.js" integrity="sha512-KIvXA82Di44YY/RH9/63A9MuTuavYgDFG8PfErJn7Wli4K0LAOk+coo/aPXk3+ZNL96nHh9VYD4PE+fLes+laQ=="></script>
+ <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quebra-Cabeça</title>
@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
   <style>
-        body { font-family: 'DM Sans', sans-serif; }
+        body { font-family: 'DM Sans', sans-serif; background-color: #0f172a; color: #ffffff; }
         .puzzle-piece { cursor: grab; transition: transform 0.15s, box-shadow 0.15s; }
         .puzzle-piece:active { cursor: grabbing; transform: scale(1.05); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
         .puzzle-piece.selected { outline: 3px solid #f59e0b; outline-offset: -1px; }
@@ -17,180 +17,239 @@
         .img-card { transition: transform 0.2s, box-shadow 0.2s; }
         .img-card:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
     </style>
-  <script src="/_sdk/0e8d3a91e1c6f495.data_sdk.js" type="text/javascript" integrity="sha512-c00oDoGjsMgluCLLEyVl3suwEkgjOGGplVFbsilUoBg4aMKNmsL3mwsc9r0dPn95qiSZyjBousQXgROkAW7p/w=="></script>
-  <script src="/_sdk/04cc6185e046f597.resizing_sdk.js" type="text/javascript" integrity="sha512-CiE/G92aQF0nxneFg1kdOvXih8sQ1Z2a2QI3+r/WvzJwQqH6+IyB3iL07OkJmpm3ABAaf07+FnqWny98f5sR6w=="></script>
  </head>
- <body data-template-id="__page-root" class="min-h-screen w-full flex flex-col items-center"><!-- Music toggle (always visible) --> <button id="music-toggle" onclick="toggleMusic()" class="fixed top-4 right-4 z-50 bg-white/10 backdrop-blur rounded-full p-3 hover:bg-white/20 transition"> <i data-lucide="volume-2" id="music-icon-on" class="w-5 h-5 text-white"></i> <i data-lucide="volume-x" id="music-icon-off" class="w-5 h-5 text-white hidden"></i> </button> <!-- Screen 1: Welcome -->
+ <body class="min-h-screen w-full flex flex-col items-center justify-between">
+  <!-- Botão de Som -->
+  <button id="music-toggle" onclick="toggleMusic()" class="fixed top-4 right-4 z-50 bg-white/10 backdrop-blur rounded-full p-3 hover:bg-white/20 transition">
+   <i data-lucide="volume-2" id="music-icon-on" class="w-5 h-5 text-white"></i>
+   <i data-lucide="volume-x" id="music-icon-off" class="w-5 h-5 text-white hidden"></i>
+  </button>
+
+  <!-- Tela 1: Boas-vindas -->
   <div id="screen-welcome" class="flex-1 w-full flex flex-col items-center justify-center px-4 gap-6">
-   <h1 data-template-id="welcome-title" class="canva-text text-center font-bold"></h1>
-   <p data-template-id="welcome-subtitle" class="canva-text text-center"></p>
-   <div class="w-full max-w-xs"><label for="player-name" class="sr-only">Apelido</label> <input id="player-name" data-template-id="name-input" type="text" class="canva-input w-full px-4 py-3 rounded-lg text-center text-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:border-amber-400">
-   </div><button data-template-id="btn-start" class="canva-button px-8 py-3 rounded-lg font-semibold text-lg" onclick="goToSelect()"></button>
-  </div><!-- Screen 2: Image selection -->
-  <div id="screen-select" class="hidden flex-1 w-full flex flex-col items-center px-4 py-6 gap-4">
-   <h2 data-template-id="select-title" class="canva-text text-center font-bold"></h2>
-   <p id="player-greeting" class="text-white/70 text-sm text-center"></p>
-   <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-lg w-full"><button class="img-card rounded-xl overflow-hidden aspect-square" onclick="selectImage(0)"> <img data-template-id="thumb-1" class="canva-image w-full h-full object-cover" loading="lazy"> </button> <button class="img-card rounded-xl overflow-hidden aspect-square" onclick="selectImage(1)"> <img data-template-id="thumb-2" class="canva-image w-full h-full object-cover" loading="lazy"> </button> <button class="img-card rounded-xl overflow-hidden aspect-square" onclick="selectImage(2)"> <img data-template-id="thumb-3" class="canva-image w-full h-full object-cover" loading="lazy"> </button> <button class="img-card rounded-xl overflow-hidden aspect-square" onclick="selectImage(3)"> <img data-template-id="thumb-4" class="canva-image w-full h-full object-cover" loading="lazy"> </button> <button class="img-card rounded-xl overflow-hidden aspect-square" onclick="selectImage(4)"> <img data-template-id="thumb-5" class="canva-image w-full h-full object-cover" loading="lazy"> </button> <button class="img-card rounded-xl overflow-hidden aspect-square" onclick="selectImage(5)"> <img data-template-id="thumb-6" class="canva-image w-full h-full object-cover" loading="lazy"> </button>
+   <h1 class="text-3xl sm:text-4xl font-bold text-center">Quebra-Cabeça Interativo</h1>
+   <p class="text-white/70 text-center max-w-sm">Monte o quebra-cabeça o mais rápido possível e com menos movimentos!</p>
+   <div class="w-full max-w-xs">
+    <label for="player-name" class="sr-only">Apelido</label>
+    <input id="player-name" type="text" placeholder="Digite seu apelido" class="w-full px-4 py-3 rounded-lg text-center text-lg bg-white/10 border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-amber-400">
    </div>
-  </div><!-- Screen 3: Game -->
-  <div id="screen-game" class="hidden flex-1 w-full flex flex-col items-center px-4 py-4 gap-3">
-   <div class="w-full max-w-2xl flex items-center justify-between"><button onclick="goToSelect()" class="text-white/70 hover:text-white flex items-center gap-1 text-sm"><i data-lucide="arrow-left" class="w-4 h-4"></i> <span data-template-id="btn-back" class="canva-text"></span></button>
-    <h2 data-template-id="game-title" class="canva-text font-bold text-center"></h2>
+   <button class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-8 py-3 rounded-lg font-semibold text-lg transition shadow-lg" onclick="goToSelect()">Começar</button>
+  </div>
+
+  <!-- Tela 2: Seleção de Imagem -->
+  <div id="screen-select" class="hidden flex-1 w-full flex flex-col items-center justify-center px-4 py-6 gap-4">
+   <h2 class="text-2xl font-bold text-center">Escolha uma Imagem</h2>
+   <p id="player-greeting" class="text-white/70 text-sm text-center"></p>
+   <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-lg w-full">
+    <button class="img-card rounded-xl overflow-hidden aspect-square bg-slate-800" onclick="selectImage(0)"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&auto=format&fit=crop&q=80" class="w-full h-full object-cover" loading="lazy"></button>
+    <button class="img-card rounded-xl overflow-hidden aspect-square bg-slate-800" onclick="selectImage(1)"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&auto=format&fit=crop&q=80" class="w-full h-full object-cover" loading="lazy"></button>
+    <button class="img-card rounded-xl overflow-hidden aspect-square bg-slate-800" onclick="selectImage(2)"><img src="https://images.unsplash.com/photo-1426604966848-d7adacbd02bff?w=400&auto=format&fit=crop&q=80" class="w-full h-full object-cover" loading="lazy"></button>
+    <button class="img-card rounded-xl overflow-hidden aspect-square bg-slate-800" onclick="selectImage(3)"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400&auto=format&fit=crop&q=80" class="w-full h-full object-cover" loading="lazy"></button>
+    <button class="img-card rounded-xl overflow-hidden aspect-square bg-slate-800" onclick="selectImage(4)"><img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=400&auto=format&fit=crop&q=80" class="w-full h-full object-cover" loading="lazy"></button>
+    <button class="img-card rounded-xl overflow-hidden aspect-square bg-slate-800" onclick="selectImage(5)"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&auto=format&fit=crop&q=80" class="w-full h-full object-cover" loading="lazy"></button>
+   </div>
+  </div>
+
+  <!-- Tela 3: Jogo -->
+  <div id="screen-game" class="hidden flex-1 w-full flex flex-col items-center justify-center px-4 py-4 gap-3">
+   <div class="w-full max-w-2xl flex items-center justify-between">
+    <button onclick="goToSelect()" class="text-white/70 hover:text-white flex items-center gap-1 text-sm"><i data-lucide="arrow-left" class="w-4 h-4"></i> <span>Voltar</span></button>
+    <h2 class="font-bold text-center text-lg">Montando Quebra-Cabeça</h2>
     <div class="w-16"></div>
    </div>
    <div class="flex gap-6 items-center">
     <div class="flex items-center gap-2">
-     <i data-lucide="move" class="w-4 h-4 text-white/70"></i> <span data-template-id="moves-label" class="canva-text text-sm"></span> <span id="move-count" class="font-bold text-white">0</span>
+     <i data-lucide="move" class="w-4 h-4 text-white/70"></i> <span class="text-sm">Movimentos:</span> <span id="move-count" class="font-bold text-white">0</span>
     </div>
     <div class="flex items-center gap-2">
-     <i data-lucide="clock" class="w-4 h-4 text-white/70"></i> <span data-template-id="timer-label" class="canva-text text-sm"></span> <span id="timer" class="font-bold text-white">0:00</span>
+     <i data-lucide="clock" class="w-4 h-4 text-white/70"></i> <span class="text-sm">Tempo:</span> <span id="timer" class="font-bold text-white">0:00</span>
     </div>
    </div>
-   <div class="flex gap-2"><button data-template-id="btn-easy" class="canva-button px-4 py-2 rounded-lg text-sm font-medium" onclick="setDifficulty(3)"></button> <button data-template-id="btn-medium" class="canva-button px-4 py-2 rounded-lg text-sm font-medium" onclick="setDifficulty(4)"></button> <button data-template-id="btn-hard" class="canva-button px-4 py-2 rounded-lg text-sm font-medium" onclick="setDifficulty(5)"></button>
+   <div class="flex gap-2">
+    <button class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm font-medium transition" onclick="setDifficulty(3)">Fácil (3x3)</button>
+    <button class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm font-medium transition" onclick="setDifficulty(4)">Médio (4x4)</button>
+    <button class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm font-medium transition" onclick="setDifficulty(5)">Difícil (5x5)</button>
    </div>
-   <div id="puzzle-container" class="relative rounded-xl overflow-hidden shadow-2xl" style="width:min(80vw,400px);height:min(80vw,400px);"></div>
+   <div id="puzzle-container" class="relative rounded-xl overflow-hidden shadow-2xl bg-slate-800" style="width:min(80vw,350px);height:min(80vw,350px);"></div>
    <details class="w-full max-w-xs">
-    <summary data-template-id="ref-label" class="canva-text cursor-pointer text-center text-sm"></summary><img id="ref-img-el" class="w-full rounded-lg mt-2 shadow" loading="lazy">
+    <summary class="cursor-pointer text-center text-sm text-amber-400 hover:underline">Ver imagem de referência</summary>
+    <img id="ref-img-el" class="w-full rounded-lg mt-2 shadow border border-slate-700" loading="lazy">
    </details>
-  </div><!-- Success modal -->
-  <div id="success-modal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-   <div data-template-id="success-card" class="canva-card success-overlay rounded-2xl p-8 text-center max-w-sm w-full">
-    <h2 data-template-id="success-title" class="canva-text font-bold"></h2>
-    <p id="success-stats" class="mt-2 text-gray-600"></p><button data-template-id="btn-play-again" class="canva-button mt-6 px-6 py-3 rounded-lg font-semibold" onclick="newGame()"></button> <button data-template-id="btn-new-image" class="canva-button mt-3 px-6 py-2 rounded-lg text-sm" onclick="goToSelect()"></button>
+  </div>
+
+  <!-- Modal de Sucesso -->
+  <div id="success-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
+   <div class="bg-slate-900 border border-slate-700 success-overlay rounded-2xl p-8 text-center max-w-sm w-full shadow-2xl">
+    <h2 class="text-2xl font-bold text-amber-400">Parabéns! 🎉</h2>
+    <p id="success-stats" class="mt-3 text-white/80"></p>
+    <button class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 mt-6 px-6 py-3 rounded-lg font-semibold transition" onclick="newGame()">Jogar Novamente</button>
+    <button class="w-full bg-slate-800 hover:bg-slate-700 text-white mt-3 px-6 py-2 rounded-lg text-sm transition" onclick="goToSelect()">Escolher Outra Imagem</button>
    </div>
   </div>
-  <script src="/_sdk/a7e3cd86f9fdaa2f.editing_sdk.js" integrity="sha512-Bik9h+JYuwAghvZ/lBuojdsYhf7jkD8F9umXnwtNo0dw/NSa1YODIJKtqfY7iq3EJZeic2MINdjhkesqLM/vFw=="></script>
+
   <script>
-        // Image URLs are stored in config.json and injected by the SDK
-        let images = ['', '', '', '', '', ''];
+    const images = [
+        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1426604966848-d7adacbd02bff?w=400&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=400&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&auto=format&fit=crop&q=80"
+    ];
 
-        let gridSize = 3, pieces = [], moves = 0, timerInterval = null, seconds = 0, started = false, selectedIndex = null;
-        let currentImg = new Image();
-        let playerName = '';
-        let audioCtx = null, gainNode = null, musicPlaying = false;
+    let gridSize = 3, pieces = [], moves = 0, timerInterval = null, seconds = 0, started = false, selectedIndex = null;
+    let currentImg = new Image();
+    let playerName = '';
+    let audioCtx = null, gainNode = null, musicPlaying = false;
 
-        function initAudio() {
-            if (audioCtx) return;
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            gainNode = audioCtx.createGain();
-            gainNode.gain.value = 0.15;
-            gainNode.connect(audioCtx.destination);
-            // Simple melody loop
-            playMelody();
-        }
+    function initAudio() {
+        if (audioCtx) return;
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        gainNode = audioCtx.createGain();
+        gainNode.gain.value = 0.15;
+        gainNode.connect(audioCtx.destination);
+        playMelody();
+    }
 
-        function playMelody() {
-            const notes = [261.63,329.63,392,523.25,392,329.63];
-            let time = audioCtx.currentTime;
-            function scheduleLoop() {
-                notes.forEach((freq, i) => {
-                    const osc = audioCtx.createOscillator();
-                    const env = audioCtx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.value = freq;
-                    env.gain.setValueAtTime(0.3, time);
-                    env.gain.exponentialRampToValueAtTime(0.01, time + 0.45);
-                    osc.connect(env);
-                    env.connect(gainNode);
-                    osc.start(time);
-                    osc.stop(time + 0.5);
-                    time += 0.5;
-                });
-            }
-            scheduleLoop();
-            // Loop every 3s
-            window._musicLoop = setInterval(() => { time = audioCtx.currentTime; scheduleLoop(); }, 3000);
-        }
-
-        function toggleMusic() {
-            if (!audioCtx) { initAudio(); musicPlaying = true; }
-            else if (musicPlaying) { gainNode.gain.value = 0; musicPlaying = false; if(window._musicLoop) clearInterval(window._musicLoop); }
-            else { gainNode.gain.value = 0.15; musicPlaying = true; playMelody(); }
-            document.getElementById('music-icon-on').classList.toggle('hidden', !musicPlaying);
-            document.getElementById('music-icon-off').classList.toggle('hidden', musicPlaying);
-        }
-
-        function showScreen(id) {
-            ['screen-welcome','screen-select','screen-game'].forEach(s => document.getElementById(s).classList.add('hidden'));
-            document.getElementById(id).classList.remove('hidden');
-        }
-
-        function goToSelect() {
-            playerName = document.getElementById('player-name').value.trim() || 'Jogador';
-            loadImages();
-            document.getElementById('player-greeting').textContent = 'Olá, ' + playerName + '! Escolha uma imagem:';
-            showScreen('screen-select');
-            document.getElementById('success-modal').classList.add('hidden');
-        }
-
-        function loadImages() {
-            images[0] = document.querySelector('[data-template-id="thumb-1"]')?.src || '';
-            images[1] = document.querySelector('[data-template-id="thumb-2"]')?.src || '';
-            images[2] = document.querySelector('[data-template-id="thumb-3"]')?.src || '';
-            images[3] = document.querySelector('[data-template-id="thumb-4"]')?.src || '';
-            images[4] = document.querySelector('[data-template-id="thumb-5"]')?.src || '';
-            images[5] = document.querySelector('[data-template-id="thumb-6"]')?.src || '';
-        }
-
-        function selectImage(idx) {
-            currentImg = new Image();
-            currentImg.crossOrigin = 'anonymous';
-            currentImg.onload = () => { newGame(); showScreen('screen-game'); };
-            currentImg.src = images[idx];
-            document.getElementById('ref-img-el').src = images[idx];
-        }
-
-        function setDifficulty(n) { gridSize = n; newGame(); }
-
-        function newGame() {
-            moves = 0; seconds = 0; started = false; selectedIndex = null;
-            if (timerInterval) clearInterval(timerInterval);
-            timerInterval = null;
-            document.getElementById('move-count').textContent = '0';
-            document.getElementById('timer').textContent = '0:00';
-            document.getElementById('success-modal').classList.add('hidden');
-            pieces = Array.from({length: gridSize * gridSize}, (_, i) => i);
-            do { for (let i = pieces.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pieces[i], pieces[j]] = [pieces[j], pieces[i]]; } } while (isSolved());
-            render();
-        }
-
-        function isSolved() { return pieces.every((p, i) => p === i); }
-
-        function render() {
-            const container = document.getElementById('puzzle-container');
-            const size = container.clientWidth;
-            const pieceSize = size / gridSize;
-            container.innerHTML = '';
-            pieces.forEach((p, i) => {
-                const row = Math.floor(i / gridSize), col = i % gridSize;
-                const srcRow = Math.floor(p / gridSize), srcCol = p % gridSize;
-                const canvas = document.createElement('canvas');
-                canvas.width = pieceSize * 2; canvas.height = pieceSize * 2;
-                canvas.style.cssText = `width:${pieceSize}px;height:${pieceSize}px;position:absolute;left:${col*pieceSize}px;top:${row*pieceSize}px;`;
-                canvas.className = 'puzzle-piece' + (selectedIndex === i ? ' selected' : '');
-                const ctx = canvas.getContext('2d');
-                const sw = currentImg.naturalWidth / gridSize, sh = currentImg.naturalHeight / gridSize;
-                ctx.drawImage(currentImg, srcCol * sw, srcRow * sh, sw, sh, 0, 0, pieceSize * 2, pieceSize * 2);
-                canvas.addEventListener('click', () => handleClick(i));
-                container.appendChild(canvas);
+    function playMelody() {
+        const notes = [261.63, 329.63, 392, 523.25, 392, 329.63];
+        let time = audioCtx.currentTime;
+        function scheduleLoop() {
+            notes.forEach((freq) => {
+                if (!musicPlaying) return;
+                const osc = audioCtx.createOscillator();
+                const env = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                env.gain.setValueAtTime(0.2, time);
+                env.gain.exponentialRampToValueAtTime(0.01, time + 0.45);
+                osc.connect(env);
+                env.connect(gainNode);
+                osc.start(time);
+                osc.stop(time + 0.5);
+                time += 0.5;
             });
         }
+        scheduleLoop();
+        window._musicLoop = setInterval(() => {
+            if (musicPlaying && audioCtx) {
+                time = audioCtx.currentTime;
+                scheduleLoop();
+            }
+        }, 3000);
+    }
 
-        function handleClick(i) {
-            if (!started) { started = true; timerInterval = setInterval(() => { seconds++; document.getElementById('timer').textContent = Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0'); }, 1000); }
-            if (selectedIndex === null) { selectedIndex = i; render(); }
-            else if (selectedIndex === i) { selectedIndex = null; render(); }
-            else {
-                [pieces[selectedIndex], pieces[i]] = [pieces[i], pieces[selectedIndex]];
-                moves++;
-                document.getElementById('move-count').textContent = moves;
-                selectedIndex = null;
-                render();
-                if (isSolved()) { clearInterval(timerInterval); document.getElementById('success-stats').textContent = moves + ' movimentos • ' + Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0'); document.getElementById('success-modal').classList.remove('hidden'); }
+    function toggleMusic() {
+        if (!audioCtx) { 
+            initAudio(); 
+            musicPlaying = true; 
+        } else {
+            musicPlaying = !musicPlaying;
+            gainNode.gain.value = musicPlaying ? 0.15 : 0;
+        }
+        document.getElementById('music-icon-on').classList.toggle('hidden', !musicPlaying);
+        document.getElementById('music-icon-off').classList.toggle('hidden', musicPlaying);
+    }
+
+    function showScreen(id) {
+        ['screen-welcome', 'screen-select', 'screen-game'].forEach(s => document.getElementById(s).classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+    }
+
+    function goToSelect() {
+        playerName = document.getElementById('player-name').value.trim() || 'Jogador';
+        document.getElementById('player-greeting').textContent = 'Olá, ' + playerName + '! Escolha uma imagem abaixo:';
+        showScreen('screen-select');
+        document.getElementById('success-modal').classList.add('hidden');
+    }
+
+    function selectImage(idx) {
+        currentImg = new Image();
+        currentImg.crossOrigin = 'anonymous';
+        currentImg.onload = () => { 
+            newGame(); 
+            showScreen('screen-game'); 
+        };
+        currentImg.src = images[idx];
+        document.getElementById('ref-img-el').src = images[idx];
+    }
+
+    function setDifficulty(n) { 
+        gridSize = n; 
+        newGame(); 
+    }
+
+    function newGame() {
+        moves = 0; seconds = 0; started = false; selectedIndex = null;
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById('move-count').textContent = '0';
+        document.getElementById('timer').textContent = '0:00';
+        document.getElementById('success-modal').classList.add('hidden');
+        pieces = Array.from({length: gridSize * gridSize}, (_, i) => i);
+        do { 
+            for (let i = pieces.length - 1; i > 0; i--) { 
+                const j = Math.floor(Math.random() * (i + 1)); 
+                [pieces[i], pieces[j]] = [pieces[j], pieces[i]]; 
+            } 
+        } while (isSolved());
+        render();
+    }
+
+    function isSolved() { 
+        return pieces.every((p, i) => p === i); 
+    }
+
+    function render() {
+        const container = document.getElementById('puzzle-container');
+        const size = container.clientWidth || 350;
+        const pieceSize = size / gridSize;
+        container.innerHTML = '';
+        pieces.forEach((p, i) => {
+            const row = Math.floor(i / gridSize), col = i % gridSize;
+            const srcRow = Math.floor(p / gridSize), srcCol = p % gridSize;
+            const canvas = document.createElement('canvas');
+            canvas.width = pieceSize * 2; 
+            canvas.height = pieceSize * 2;
+            canvas.style.cssText = `width:${pieceSize}px;height:${pieceSize}px;position:absolute;left:${col*pieceSize}px;top:${row*pieceSize}px;`;
+            canvas.className = 'puzzle-piece' + (selectedIndex === i ? ' selected' : '');
+            const ctx = canvas.getContext('2d');
+            const sw = currentImg.naturalWidth / gridSize, sh = currentImg.naturalHeight / gridSize;
+            ctx.drawImage(currentImg, srcCol * sw, srcRow * sh, sw, sh, 0, 0, pieceSize * 2, pieceSize * 2);
+            canvas.addEventListener('click', () => handleClick(i));
+            container.appendChild(canvas);
+        });
+    }
+
+    function handleClick(i) {
+        if (!started) { 
+            started = true; 
+            timerInterval = setInterval(() => { 
+                seconds++; 
+                document.getElementById('timer').textContent = Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0'); 
+            }, 1000); 
+        }
+        if (selectedIndex === null) { 
+            selectedIndex = i; 
+            render(); 
+        } else if (selectedIndex === i) { 
+            selectedIndex = null; 
+            render(); 
+        } else {
+            [pieces[selectedIndex], pieces[i]] = [pieces[i], pieces[selectedIndex]];
+            moves++;
+            document.getElementById('move-count').textContent = moves;
+            selectedIndex = null;
+            render();
+            if (isSolved()) { 
+                clearInterval(timerInterval); 
+                document.getElementById('success-stats').textContent = `Concluído em ${moves} movimentos e ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}!`; 
+                document.getElementById('success-modal').classList.remove('hidden'); 
             }
         }
+    }
 
-        lucide.createIcons();
-    </script>
+    lucide.createIcons();
+  </script>
  </body>
 </html>
